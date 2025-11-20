@@ -1,0 +1,13 @@
+# Exported from Render on 2025-11-20T06:04:57Z
+version: "1"
+projects:
+- name: My project
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: MicroVision
+      runtime: static
+      repo: https://github.com/bianxuny/MicroVision
+      staticPublishPath: ./
+      autoDeployTrigger: commit
