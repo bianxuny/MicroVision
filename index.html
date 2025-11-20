@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科学显微镜可视化</title>
+
+    <script>
+        (function () { if (!window.chatbase || window.chatbase("getState") !== "initialized") { window.chatbase = (...arguments) => { if (!window.chatbase.q) { window.chatbase.q = [] } window.chatbase.q.push(arguments) }; window.chatbase = new Proxy(window.chatbase, { get(target, prop) { if (prop === "q") { return target.q } return (...args) => target(prop, ...args) } }) } const onLoad = function () { const script = document.createElement("script"); script.src = "https://www.chatbase.co/embed.min.js"; script.id = "-YVWJyEk6ct1uL7zQ-3YJ"; script.domain = "www.chatbase.co"; document.body.appendChild(script) }; if (document.readyState === "complete") { onLoad() } else { window.addEventListener("load", onLoad) } })();
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* 摄像头小窗样式（左上角并左右镜像） */
+        #camera {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 200px;
+            height: 150px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            object-fit: cover;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transform: scaleX(-1);
+            /* 水平镜像 */
+        }
+
+        video,
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* Gaze panel to the right of the video */
+        #gaze-panel {
+            position: absolute;
+            top: 0;
+            left: 340px;
+            /* video width (320) + 20px gap */
+            width: 260px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        #gaze-panel h3 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+        }
+
+        #gaze-panel .val {
+            font-family: monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="controls">
+            <input type="file" id="imageInput" accept="image/jpeg,image/jpg,image/png,video/mp4,video/quicktime">
+            <select id="targetSelect">
+                <option value="magnified">替换放大圆</option>
+                <option value="whole">替换整个圆</option>
+            </select>
+            <button id="clearImage">清除图片</button>
+        </div>
+        <video id="video" autoplay playsinline width="320" height="240"></video>
+        <canvas id="canvas" width="320" height="240"></canvas>
+
+        <div id="gaze-panel" aria-live="polite">
+            <h3>Gaze (x / y / z)</h3>
+            <div>X: <span id="gaze-x" class="val">—</span></div>
+            <div>Y: <span id="gaze-y" class="val">—</span></div>
+            <div>Z: <span id="gaze-z" class="val">—</span></div>
+            <div style="margin-top:8px; font-size:12px; opacity:0.9;">Status: <span id="status">等待初始化…</span></div>
+        </div>
+
+        <div class="microscope-view">
+            <div class="grayscale-background">
+
+            </div>
+
+            <div class="magnified-area">
+                <div class="bracket bracket-top-left"></div>
+                <div class="bracket bracket-top-right"></div>
+                <div class="bracket bracket-bottom-left"></div>
+                <div class="bracket bracket-bottom-right"></div>
+
+                <div class="coordinates">
+                    <!-- coordinates removed -->
+
+
+                </div>
+            </div>
+            <!-- external rulers/canvas removed -->
+
+
+
+        </div>
+
+
+
+
+        <!-- 摄像头实时显示小窗 -->
+        <!-- <video id="camera" autoplay playsinline muted></video>
+        <script>
+        (async function startCamera() {
+            const video = document.getElementById('camera');
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                console.warn('浏览器不支持 getUserMedia，摄像头无法使用。');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user" }
+                });
+                video.srcObject = stream;
+                // 确保在需要时显式播放（有时仅设置 srcObject 不会触发播放）
+                try {
+                    video.muted = true; // 保持静音，避免自动播放被阻止
+                    await video.play();
+                    console.log('摄像头流已开始播放');
+                } catch (playErr) {
+                    console.warn('摄像头流设置成功，但播放被阻止或需要用户交互', playErr);
+                }
+            } catch (error) {
+                console.error("无法访问摄像头:", error);
+                // 不打断页面，其它功能继续可用
+            }
+        })();
+        </script> -->
+
+        <script src="script.js"></script>
+        <script type="module" src="script2.js"></script>
+
+</body>
+
+</html>
